@@ -1,0 +1,51 @@
+<ion-button (click)="irAHome()">
+  <ion-icon name="home"></ion-icon>
+</ion-button>
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis Reservas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let reserva of misReservas; let i = index" lines="none">
+      <ion-label>
+        <h2>{{ reserva.sala }}</h2>
+        <p>{{ reserva.fecha | date:'fullDate' }}</p>
+        <p>{{ reserva.hora }}</p>
+        <p>Reservado el: {{ reserva.fechaReserva | date:'short' }}</p>
+
+        <p *ngIf="reserva.ubicacion">
+          Ubicación: 
+          Latitud {{ reserva.ubicacion.lat | number:'1.4-4' }}, 
+          Longitud {{ reserva.ubicacion.lng | number:'1.4-4' }}
+        </p>
+
+        <ion-button *ngIf="reserva.ubicacion" size="small" fill="outline"
+          [href]="'https://www.google.com/maps?q=' + reserva.ubicacion.lat + ',' + reserva.ubicacion.lng"
+          target="_blank">
+          Ver en mapa
+        </ion-button>
+      </ion-label>
+
+      <ion-img
+        *ngIf="reserva.foto"
+        [src]="reserva.foto"
+        style="margin-top: 8px; max-height: 200px; border-radius: 6px;">
+      </ion-img>
+
+
+      <ion-button slot="end" color="danger" (click)="cancelarReserva(i)">
+        Cancelar
+      </ion-button>
+    </ion-item>
+
+    <ion-item *ngIf="misReservas.length === 0">
+      <ion-label class="ion-text-center">
+        No tienes reservas activas
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
