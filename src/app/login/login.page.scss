@@ -1,0 +1,272 @@
+.fondo-login {
+  --background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.contenedor-login {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: fadeInDown 0.8s ease-out;
+
+  .logo-biblioteca {
+    font-size: 4rem;
+    color: #fff;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  }
+
+  .titulo-sistema {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.4;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.card-login {
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  animation: slideInUp 0.8s ease-out;
+}
+
+.titulo-login {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 5px;
+
+  .icono-login {
+    color: #3498db;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+}
+
+.subtitulo-login {
+  color: #7f8c8d;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.item-form {
+  --background: transparent;
+  --border-color: #e0e0e0;
+  --border-radius: 12px;
+  margin-bottom: 20px;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    --border-color: #3498db;
+    transform: translateY(-2px);
+  }
+
+  ion-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    
+    ion-icon {
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+  }
+
+  ion-input {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 16px;
+    --padding-bottom: 16px;
+    font-size: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+}
+
+.opciones-login {
+  text-align: right;
+  margin: 15px 0;
+
+  ion-button {
+    --padding-start: 0;
+    --padding-end: 0;
+    font-size: 0.85rem;
+    
+    ion-icon {
+      font-size: 0.9rem;
+      margin-right: 5px;
+    }
+  }
+}
+
+.botones-login {
+  margin-top: 25px;
+}
+
+.boton-iniciar {
+  --border-radius: 12px;
+  --box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+  height: 52px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+
+  &:hover:not([disabled]) {
+    --box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+    transform: translateY(-3px);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    --box-shadow: none;
+  }
+}
+
+.boton-registro {
+  --border-radius: 12px;
+  --border-width: 2px;
+  height: 52px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+
+  &:hover {
+    --background: #f8f9fa;
+    transform: translateY(-2px);
+  }
+
+  ion-icon {
+    font-size: 1.1rem;
+  }
+}
+
+.mensaje-login {
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  animation: slideIn 0.5s ease-out;
+
+  ion-icon {
+    font-size: 1.3rem;
+    margin-right: 12px;
+  }
+
+  &.exito {
+    background: rgba(46, 204, 113, 0.1);
+    color: #27ae60;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+  }
+
+  &.error {
+    background: rgba(231, 76, 60, 0.1);
+    color: #c0392b;
+    border: 1px solid rgba(231, 76, 60, 0.2);
+  }
+}
+
+.info-extra {
+  text-align: center;
+  margin-top: 25px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease-out;
+
+  .texto-info {
+    color: white;
+    margin: 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    ion-icon {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+// Animaciones
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 576px) {
+  .contenedor-login {
+    padding: 15px;
+  }
+
+  .logo-container {
+    .logo-biblioteca {
+      font-size: 3rem;
+    }
+
+    .titulo-sistema {
+      font-size: 1.2rem;
+    }
+  }
+
+  .card-login {
+    border-radius: 15px;
+  }
+}

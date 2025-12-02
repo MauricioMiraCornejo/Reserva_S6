@@ -1,33 +1,175 @@
-
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Biblioteca Universitaria</ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Sistema de Reservas Bibliotecarias</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon name="log-out" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-card [@fadeIn]>
-    <ion-card-header>
-      <ion-card-title>Bienvenido {{nombreUsuario}}</ion-card-title>
-    </ion-card-header>
+<ion-content class="ion-padding fondo-home">
+  <div class="contenedor-home">
+    <!-- Encabezado de Bienvenida -->
+    <div class="bienvenida-container">
+      <ion-avatar class="avatar-usuario">
+        <ion-icon name="person-circle" class="icono-avatar"></ion-icon>
+      </ion-avatar>
+      <div class="info-usuario">
+        <h1 class="saludo">¡Hola, {{nombreUsuario}}!</h1>
+        <p class="fecha-actual">{{fechaActual | date:'fullDate'}}</p>
+        <ion-badge color="success" class="badge-estado">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          Sesión activa
+        </ion-badge>
+      </div>
+    </div>
 
-    <ion-card-content>
-      <ion-list>
-        <ion-item button (click)="navegarAReserva()">
-          <ion-icon name="calendar" slot="start"></ion-icon>
-          <ion-label>Reservar Horas</ion-label>
-        </ion-item>
+    <!-- Estadísticas Rápidas -->
+    <ion-grid class="estadisticas-grid">
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="card-estadistica" (click)="navegarAMisReservas()">
+            <ion-card-content>
+              <div class="estadistica-contenido">
+                <div class="icono-estadistica reservas">
+                  <ion-icon name="calendar"></ion-icon>
+                </div>
+                <div class="datos-estadistica">
+                  <h3>{{reservasCount}}</h3>
+                  <p>Reservas Activas</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="card-estadistica" (click)="navegarAPerfil()">
+            <ion-card-content>
+              <div class="estadistica-contenido">
+                <div class="icono-estadistica perfil">
+                  <ion-icon name="person"></ion-icon>
+                </div>
+                <div class="datos-estadistica">
+                  <h3>{{diasRegistro}}</h3>
+                  <p>Días como usuario</p>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
 
-        <ion-item button (click)="navegarAMisReservas()">
-          <ion-icon name="list" slot="start"></ion-icon>
-          <ion-label>Mis Reservas</ion-label>
-        </ion-item>
+    <!-- Menú de Acciones -->
+    <ion-card class="card-menu">
+      <ion-card-header>
+        <ion-card-title class="titulo-menu">
+          <ion-icon name="menu" class="icono-menu"></ion-icon>
+          Acciones Disponibles
+        </ion-card-title>
+      </ion-card-header>
 
-        <ion-item button (click)="navegarAPerfil()">
-          <ion-icon name="person" slot="start"></ion-icon>
-          <ion-label>Mi Perfil</ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
+      <ion-card-content>
+        <ion-list lines="none" class="lista-menu">
+          <ion-item button detail (click)="navegarAReserva()" class="item-menu">
+            <div class="item-contenido">
+              <div class="icono-item reserva">
+                <ion-icon name="calendar-number"></ion-icon>
+              </div>
+              <div class="texto-item">
+                <h3>Nueva Reserva</h3>
+                <p>Reserva salas de estudio</p>
+              </div>
+            </div>
+            <ion-icon name="chevron-forward" slot="end" class="icono-flecha"></ion-icon>
+          </ion-item>
+
+          <ion-item button detail (click)="navegarAMisReservas()" class="item-menu">
+            <div class="item-contenido">
+              <div class="icono-item mis-reservas">
+                <ion-icon name="list"></ion-icon>
+              </div>
+              <div class="texto-item">
+                <h3>Mis Reservas</h3>
+                <p>Gestiona tus reservas activas</p>
+              </div>
+            </div>
+            <ion-icon name="chevron-forward" slot="end" class="icono-flecha"></ion-icon>
+          </ion-item>
+
+          <ion-item button detail (click)="navegarAPerfil()" class="item-menu">
+            <div class="item-contenido">
+              <div class="icono-item perfil">
+                <ion-icon name="person-circle"></ion-icon>
+              </div>
+              <div class="texto-item">
+                <h3>Mi Perfil</h3>
+                <p>Actualiza tus datos</p>
+              </div>
+            </div>
+            <ion-icon name="chevron-forward" slot="end" class="icono-flecha"></ion-icon>
+          </ion-item>
+
+          <ion-item button detail (click)="mostrarInformacion()" class="item-menu">
+            <div class="item-contenido">
+              <div class="icono-item info">
+                <ion-icon name="information-circle"></ion-icon>
+              </div>
+              <div class="texto-item">
+                <h3>Información</h3>
+                <p>Horarios y normas</p>
+              </div>
+            </div>
+            <ion-icon name="chevron-forward" slot="end" class="icono-flecha"></ion-icon>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Notificaciones -->
+    <div *ngIf="tieneNotificaciones" class="notificaciones-container">
+      <ion-card color="warning" class="card-notificacion">
+        <ion-card-content>
+          <div class="notificacion-contenido">
+            <ion-icon name="notifications" class="icono-notificacion"></ion-icon>
+            <div>
+              <h3>Recordatorio</h3>
+              <p>Tienes {{reservasCount}} reserva(s) activa(s)</p>
+            </div>
+            <ion-button fill="clear" size="small" (click)="navegarAMisReservas()">
+              Ver
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Horario Biblioteca -->
+    <ion-card class="card-horario">
+      <ion-card-header>
+        <ion-card-title class="titulo-horario">
+          <ion-icon name="time" class="icono-horario"></ion-icon>
+          Horario de Atención
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="horario-lista">
+          <div class="horario-item">
+            <span class="dia">Lunes - Viernes</span>
+            <span class="hora">8:00 - 22:00 hrs</span>
+          </div>
+          <div class="horario-item">
+            <span class="dia">Sábado</span>
+            <span class="hora">9:00 - 18:00 hrs</span>
+          </div>
+          <div class="horario-item">
+            <span class="dia">Domingo</span>
+            <span class="hora">Cerrado</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

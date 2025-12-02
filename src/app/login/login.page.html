@@ -1,22 +1,98 @@
-
 <ion-header>
-  <ion-toolbar>
-    <ion-title>
-      Simple Login/Register
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Iniciar Sesión</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-item>
-    <ion-label position="floating">Username</ion-label>
-    <ion-input [(ngModel)]="username"></ion-input>
-  </ion-item>
-  <ion-item>
-    <ion-label position="floating">Password</ion-label>
-    <ion-input [(ngModel)]="password" type="password"></ion-input>
-  </ion-item>
-  <ion-button expand="block" (click)="login()">Login</ion-button>
-  <ion-button expand="block" color="secondary" (click)="register()">Register</ion-button>
-  <div >{{ message }}</div>
+<ion-content class="ion-padding fondo-login">
+  <div class="contenedor-login">
+    <div class="logo-container">
+      <ion-icon name="library" class="logo-biblioteca"></ion-icon>
+      <h1 class="titulo-sistema">Sistema de Reservas<br>Bibliotecarias</h1>
+    </div>
+
+    <ion-card class="card-login">
+      <ion-card-header>
+        <ion-card-title class="titulo-login">
+          <ion-icon name="log-in" class="icono-login"></ion-icon>
+          Bienvenido
+        </ion-card-title>
+        <ion-card-subtitle class="subtitulo-login">
+          Ingresa tus credenciales para acceder
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item lines="full" class="item-form">
+          <ion-label position="floating" color="primary">
+            <ion-icon name="mail" slot="start"></ion-icon>
+            Correo Electrónico
+          </ion-label>
+          <ion-input 
+            [(ngModel)]="username" 
+            type="email" 
+            placeholder="usuario@universidad.cl"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="full" class="item-form">
+          <ion-label position="floating" color="primary">
+            <ion-icon name="lock-closed" slot="start"></ion-icon>
+            Contraseña
+          </ion-label>
+          <ion-input 
+            [(ngModel)]="password" 
+            [type]="showPassword ? 'text' : 'password'" 
+            placeholder="Ingresa tu contraseña"
+            required>
+          </ion-input>
+          <ion-button fill="clear" slot="end" (click)="togglePassword()">
+            <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <div class="opciones-login">
+          <ion-button fill="clear" size="small" (click)="olvidePassword()">
+            <ion-icon name="key" slot="start"></ion-icon>
+            ¿Olvidaste tu contraseña?
+          </ion-button>
+        </div>
+
+        <div class="botones-login">
+          <ion-button 
+            expand="block" 
+            color="primary" 
+            (click)="login()"
+            [disabled]="isLoading"
+            class="boton-iniciar">
+            <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+            <span *ngIf="!isLoading">Iniciar Sesión</span>
+          </ion-button>
+
+          <ion-button 
+            expand="block" 
+            fill="outline" 
+            color="secondary"
+            (click)="irARegistro()"
+            class="boton-registro">
+            <ion-icon name="person-add" slot="start"></ion-icon>
+            Crear Nueva Cuenta
+          </ion-button>
+        </div>
+
+        <div *ngIf="message" class="mensaje-login" [ngClass]="{'exito': message.includes('éxito'), 'error': !message.includes('éxito')}">
+          <ion-icon [name]="message.includes('éxito') ? 'checkmark-circle' : 'alert-circle'"></ion-icon>
+          {{ message }}
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="info-extra">
+      <p class="texto-info">
+        <ion-icon name="information-circle"></ion-icon>
+        Este sistema es exclusivo para estudiantes y personal de la universidad
+      </p>
+    </div>
+  </div>
 </ion-content>

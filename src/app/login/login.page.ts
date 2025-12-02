@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router'; // Importa Router
+import { Router } from '@angular/router';
+import { AlertController, LoadingController } from '@ionic/angular';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -11,29 +13,98 @@ export class LoginPage {
   username = '';
   password = '';
   message = '';
+  showPassword = false;
+  isLoading = false;
 
-  constructor(private router: Router) {} // Inyecta Router
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private alertController: AlertController,
+    private loadingController: LoadingController
+  ) {}
 
-  login() {
-    const savedUser = localStorage.getItem('registeredUser');
-    const savedPass = localStorage.getItem('registeredPass');
+  async login() {
+    if (!this.username || !this.password) {
+      await this.mostrarAlerta('Error', 'Por favor completa todos los campos');
+      return;
+    }
 
-    if (this.username === savedUser && this.password === savedPass) {
-    this.message = 'Login successful!';
-    console.log("Redirigiendo a /home..."); // Verifica si llega aquí
-    this.router.navigate(['/home']).then(() => {
-      console.log("Redirección exitosa"); // Verifica si navegó
-    }).catch(err => {
-      console.error("Error al navegar:", err); // Captura errores
-    });
-  } else {
-    this.message = 'Invalid credentials!';
+    this.isLoading = true;
+    
+    try {
+      const exito = await this.authService.login(this.username, this.password);
+      
+      if (exito) {
+        this.message = '¡Inicio de sesión exitoso!';
+        
+        const loading = await this.loadingController.create({
+          message: 'Cargando...',
+          duration: 1000
+        });
+        
+        await loading.present();
+        
+        setTimeout(() => {
+          this.router.navigate(['/home']);
+        }, 1000);
+        
+      } else {
+        await this.mostrarAlerta('Error', 'Credenciales incorrectas. Verifica tu email y contraseña.');
+      }
+      
+    } catch (error) {
+      console.error('Error en login:', error);
+      await this.mostrarAlerta('Error', 'Ocurrió un error. Intenta nuevamente.');
+      
+    } finally {
+      this.isLoading = false;
+    }
   }
-}
 
-  register() {
-    localStorage.setItem('registeredUser', this.username);
-    localStorage.setItem('registeredPass', this.password);
-    this.message = 'Registration successful! Now you can log in.';
+  async mostrarAlerta(titulo: string, mensaje: string) {
+    const alert = await this.alertController.create({
+      header: titulo,
+      message: mensaje,
+      buttons: ['OK']
+    });
+    
+    await alert.present();
+  }
+
+  irARegistro() {
+    this.router.navigate(['/registro']);
+  }
+
+  togglePassword() {
+    this.showPassword = !this.showPassword;
+  }
+
+  async olvidePassword() {
+    const alert = await this.alertController.create({
+      header: 'Recuperar Contraseña',
+      inputs: [
+        {
+          name: 'email',
+          type: 'email',
+          placeholder: 'Ingresa tu correo electrónico'
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel'
+        },
+        {
+          text: 'Enviar',
+          handler: (data) => {
+            if (data.email) {
+              this.mostrarAlerta('Éxito', 'Se ha enviado un correo para recuperar tu contraseña.');
+            }
+          }
+        }
+      ]
+    });
+    
+    await alert.present();
   }
 }

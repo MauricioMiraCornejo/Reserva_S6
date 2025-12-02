@@ -1,0 +1,176 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Usuario</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding fondo-registro">
+  <div class="contenedor-registro">
+    <ion-card class="card-registro">
+      <ion-card-header>
+        <ion-card-title class="titulo-registro">
+          <ion-icon name="person-add" class="icono-titulo"></ion-icon>
+          Crear Cuenta
+        </ion-card-title>
+        <ion-card-subtitle class="subtitulo-registro">
+          Completa todos los campos para registrarte
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+          <!-- Nombre Completo -->
+          <ion-item lines="full" class="item-form">
+            <ion-label position="floating" color="primary">
+              <ion-icon name="person" slot="start"></ion-icon>
+              Nombre Completo *
+            </ion-label>
+            <ion-input 
+              formControlName="nombre" 
+              type="text" 
+              placeholder="Ingresa tu nombre completo"
+              required>
+            </ion-input>
+          </ion-item>
+          <div *ngIf="registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched" 
+               class="mensaje-error">
+            <span *ngIf="registroForm.get('nombre')?.errors?.['required']">El nombre es requerido</span>
+            <span *ngIf="registroForm.get('nombre')?.errors?.['minlength']">Mínimo 3 caracteres</span>
+          </div>
+
+          <!-- Correo Electrónico -->
+          <ion-item lines="full" class="item-form">
+            <ion-label position="floating" color="primary">
+              <ion-icon name="mail" slot="start"></ion-icon>
+              Correo Electrónico *
+            </ion-label>
+            <ion-input 
+              formControlName="email" 
+              type="email" 
+              placeholder="ejemplo@correo.com"
+              required>
+            </ion-input>
+          </ion-item>
+          <div *ngIf="registroForm.get('email')?.invalid && registroForm.get('email')?.touched" 
+               class="mensaje-error">
+            <span *ngIf="registroForm.get('email')?.errors?.['required']">El correo es requerido</span>
+            <span *ngIf="registroForm.get('email')?.errors?.['email']">Ingresa un correo válido</span>
+          </div>
+
+          <!-- Número de Matrícula -->
+          <ion-item lines="full" class="item-form">
+            <ion-label position="floating" color="primary">
+              <ion-icon name="school" slot="start"></ion-icon>
+              Número de Matrícula *
+            </ion-label>
+            <ion-input 
+              formControlName="matricula" 
+              type="text" 
+              placeholder="Ej: A2023001"
+              required>
+            </ion-input>
+          </ion-item>
+          <div *ngIf="registroForm.get('matricula')?.invalid && registroForm.get('matricula')?.touched" 
+               class="mensaje-error">
+            <span *ngIf="registroForm.get('matricula')?.errors?.['required']">La matrícula es requerida</span>
+            <span *ngIf="registroForm.get('matricula')?.errors?.['pattern']">Solo letras y números</span>
+          </div>
+
+          <!-- Contraseña -->
+          <ion-item lines="full" class="item-form">
+            <ion-label position="floating" color="primary">
+              <ion-icon name="lock-closed" slot="start"></ion-icon>
+              Contraseña *
+            </ion-label>
+            <ion-input 
+              formControlName="password" 
+              [type]="showPassword ? 'text' : 'password'" 
+              placeholder="Mínimo 6 caracteres"
+              required>
+            </ion-input>
+            <ion-button fill="clear" slot="end" (click)="togglePassword()">
+              <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </ion-button>
+          </ion-item>
+          <div *ngIf="registroForm.get('password')?.invalid && registroForm.get('password')?.touched" 
+               class="mensaje-error">
+            <span *ngIf="registroForm.get('password')?.errors?.['required']">La contraseña es requerida</span>
+            <span *ngIf="registroForm.get('password')?.errors?.['minlength']">Mínimo 6 caracteres</span>
+          </div>
+
+          <!-- Confirmar Contraseña -->
+          <ion-item lines="full" class="item-form">
+            <ion-label position="floating" color="primary">
+              <ion-icon name="lock-closed" slot="start"></ion-icon>
+              Confirmar Contraseña *
+            </ion-label>
+            <ion-input 
+              formControlName="confirmPassword" 
+              [type]="showConfirmPassword ? 'text' : 'password'" 
+              placeholder="Repite tu contraseña"
+              required>
+            </ion-input>
+            <ion-button fill="clear" slot="end" (click)="toggleConfirmPassword()">
+              <ion-icon [name]="showConfirmPassword ? 'eye-off' : 'eye'"></ion-icon>
+            </ion-button>
+          </ion-item>
+          <div *ngIf="registroForm.get('confirmPassword')?.invalid && registroForm.get('confirmPassword')?.touched" 
+               class="mensaje-error">
+            <span *ngIf="registroForm.get('confirmPassword')?.errors?.['required']">Confirma tu contraseña</span>
+            <span *ngIf="registroForm.get('confirmPassword')?.errors?.['passwordMismatch']">Las contraseñas no coinciden</span>
+          </div>
+
+          <!-- Términos y Condiciones -->
+          <ion-item lines="none" class="item-checkbox">
+            <ion-checkbox slot="start" formControlName="terminos"></ion-checkbox>
+            <ion-label class="label-checkbox">
+              Acepto los 
+              <a href="#" (click)="mostrarTerminos($event)">términos y condiciones</a>
+            </ion-label>
+          </ion-item>
+          <div *ngIf="registroForm.get('terminos')?.invalid && registroForm.get('terminos')?.touched" 
+               class="mensaje-error">
+            Debes aceptar los términos y condiciones
+          </div>
+
+          <!-- Botones -->
+          <div class="botones-registro">
+            <ion-button 
+              expand="block" 
+              color="primary" 
+              type="submit"
+              [disabled]="!registroForm.valid || cargando"
+              class="boton-registro">
+              <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+              <span *ngIf="!cargando">Crear Cuenta</span>
+            </ion-button>
+
+            <ion-button 
+              expand="block" 
+              fill="clear" 
+              color="medium"
+              routerLink="/login"
+              class="boton-login">
+              <ion-icon name="log-in" slot="start"></ion-icon>
+              ¿Ya tienes cuenta? Inicia Sesión
+            </ion-button>
+          </div>
+        </form>
+
+        <!-- Mensajes de estado -->
+        <div *ngIf="mensaje" class="mensaje-alerta" [ngClass]="{'exito': registroExitoso, 'error': !registroExitoso}">
+          <ion-icon [name]="registroExitoso ? 'checkmark-circle' : 'alert-circle'"></ion-icon>
+          {{ mensaje }}
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="info-seguridad">
+      <ion-icon name="shield-checkmark"></ion-icon>
+      <p>Tus datos están protegidos y solo se usarán para el sistema de reservas</p>
+    </div>
+  </div>
+</ion-content>

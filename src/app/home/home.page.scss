@@ -1,0 +1,380 @@
+.fondo-home {
+  --background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.contenedor-home {
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+// Encabezado de Bienvenida
+.bienvenida-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  animation: slideInDown 0.8s ease-out;
+
+  .avatar-usuario {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+
+    .icono-avatar {
+      font-size: 3.5rem;
+      color: white;
+    }
+  }
+
+  .info-usuario {
+    flex: 1;
+
+    .saludo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 5px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .fecha-actual {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin: 0 0 10px 0;
+    }
+
+    .badge-estado {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(46, 204, 113, 0.2);
+      border: 1px solid rgba(46, 204, 113, 0.3);
+
+      ion-icon {
+        font-size: 0.9rem;
+        margin-right: 5px;
+      }
+    }
+  }
+}
+
+// Estadísticas
+.estadisticas-grid {
+  margin-bottom: 25px;
+
+  .card-estadistica {
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    ion-card-content {
+      padding: 20px;
+    }
+
+    .estadistica-contenido {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .icono-estadistica {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      ion-icon {
+        font-size: 1.8rem;
+        color: white;
+      }
+
+      &.reservas {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      &.perfil {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+    }
+
+    .datos-estadistica {
+      h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+        color: #2c3e50;
+      }
+
+      p {
+        font-size: 0.85rem;
+        color: #7f8c8d;
+        margin: 5px 0 0 0;
+      }
+    }
+  }
+}
+
+// Menú de Acciones
+.card-menu {
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+  overflow: hidden;
+
+  .titulo-menu {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .icono-menu {
+      color: #3498db;
+      font-size: 1.2rem;
+    }
+  }
+
+  .lista-menu {
+    background: transparent;
+    padding: 0;
+
+    .item-menu {
+      --background: transparent;
+      --padding-start: 0;
+      --inner-padding-end: 0;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        --background: #f8f9fa;
+        transform: translateX(5px);
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .item-contenido {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex: 1;
+      }
+
+      .icono-item {
+        width: 45px;
+        height: 45px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        ion-icon {
+          font-size: 1.3rem;
+          color: white;
+        }
+
+        &.reserva {
+          background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        &.mis-reservas {
+          background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        &.perfil {
+          background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        &.info {
+          background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+      }
+
+      .texto-item {
+        flex: 1;
+
+        h3 {
+          font-size: 1rem;
+          font-weight: 600;
+          margin: 0 0 5px 0;
+          color: #2c3e50;
+        }
+
+        p {
+          font-size: 0.85rem;
+          color: #7f8c8d;
+          margin: 0;
+        }
+      }
+
+      .icono-flecha {
+        color: #bdc3c7;
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+// Notificaciones
+.notificaciones-container {
+  margin-bottom: 25px;
+  animation: fadeIn 0.5s ease-out;
+
+  .card-notificacion {
+    border-radius: 15px;
+    overflow: hidden;
+
+    ion-card-content {
+      padding: 15px;
+    }
+
+    .notificacion-contenido {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      .icono-notificacion {
+        font-size: 1.8rem;
+        color: #f39c12;
+      }
+
+      div {
+        flex: 1;
+
+        h3 {
+          font-size: 1rem;
+          font-weight: 600;
+          margin: 0 0 5px 0;
+          color: #2c3e50;
+        }
+
+        p {
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          margin: 0;
+        }
+      }
+
+      ion-button {
+        --color: #f39c12;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Horario
+.card-horario {
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  .titulo-horario {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .icono-horario {
+      color: #9b59b6;
+      font-size: 1.2rem;
+    }
+  }
+
+  .horario-lista {
+    .horario-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .dia {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #2c3e50;
+      }
+
+      .hora {
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Animaciones
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Responsive
+@media (max-width: 576px) {
+  .contenedor-home {
+    padding: 12px;
+  }
+
+  .bienvenida-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 20px;
+
+    .info-usuario {
+      .saludo {
+        font-size: 1.3rem;
+      }
+    }
+  }
+
+  .estadisticas-grid {
+    .card-estadistica {
+      .datos-estadistica {
+        h3 {
+          font-size: 1.5rem;
+        }
+      }
+    }
+  }
+}

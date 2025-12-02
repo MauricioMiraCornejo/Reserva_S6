@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   { 
@@ -12,37 +13,40 @@ const routes: Routes = [
     loadChildren: () => import('./login/login.module').then(m => m.LoginPageModule) 
   },
   { 
+    path: 'registro', 
+    loadChildren: () => import('./registro/registro.module').then(m => m.RegistroPageModule) 
+  },
+  { 
     path: 'home', 
-    loadChildren: () => import('./home/home.module').then(m => m.HomePageModule) 
+    loadChildren: () => import('./home/home.module').then(m => m.HomePageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'reserva', 
-    loadChildren: () => import('./reserva/reserva.module').then(m => m.ReservaPageModule) 
+    loadChildren: () => import('./reserva/reserva.module').then(m => m.ReservaPageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'mis-reservas', 
-    loadChildren: () => import('./mis-reservas/mis-reservas.module').then(m => m.MisReservasPageModule) 
+    loadChildren: () => import('./mis-reservas/mis-reservas.module').then(m => m.MisReservasPageModule),
+    canActivate: [AuthGuard]
   },
   { 
     path: 'mi-perfil', 
-    loadChildren: () => import('./mi-perfil/mi-perfil.module').then(m => m.MiPerfilPageModule) 
+    loadChildren: () => import('./mi-perfil/mi-perfil.module').then(m => m.MiPerfilPageModule),
+    canActivate: [AuthGuard]
   },
-  // Redirección alternativa por si hay error
   { 
     path: '**', 
     redirectTo: 'login' 
-  },
-  //{
-  //  path: 'camara',
-  //  loadChildren: () => import('./camara/camara.module').then( m => m.CamaraPageModule)
-  //}
+  }
 ];
 
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, { 
       preloadingStrategy: PreloadAllModules,
-      enableTracing: false // Cambia a true para debug en consola
+      enableTracing: false
     })
   ],
   exports: [RouterModule]
